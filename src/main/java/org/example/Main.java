@@ -1,7 +1,12 @@
 package org.example;
+
+import org.example.object.Board;
+
 public class Main {
     static void main() {
         //TODO Wszystko
-        IO.println("Tu będą warcaby");
+        Board board = new Board();
+        board.setBoard();
+        IO.println(board.toString());
     }
 }

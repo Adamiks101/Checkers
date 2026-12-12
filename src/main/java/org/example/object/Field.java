@@ -12,7 +12,6 @@ public class Field {
         this.column = column;
         this.piece = piece;
     }
-
     //Konstruktor pustego na start pola
     public Field(int row, int column) {
         this(row, column, null);
@@ -50,8 +49,8 @@ public class Field {
         return removed;
     }
 
-    //Sprawdza czy pole jest ciemne
-    public boolean isDark(){
-        return (row+column) % 2 == 0;
+    //Sprawdza, czy pole jest ciemne
+    public boolean isDark() {
+        return (row + column) % 2 == 0;
     }
 }
