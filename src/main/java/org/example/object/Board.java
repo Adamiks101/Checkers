@@ -29,6 +29,7 @@ public class Board {
         }
     }
 
+    //zwraca obiekt pola na podstawie rzędu i kolumny
     public Field getField(int row, int column) {
         for (Field field : fields) {
             if (field.getRow() == row && field.getColumn() == column) {
@@ -38,8 +39,9 @@ public class Board {
         return null;
     }
 
+    //wyświetlenie graficzne aktualnego stanu planszy (debug)
     @Override
-    public String toString(){
+    public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("  A B C D E F G H\n");
         Field field;
@@ -47,13 +49,13 @@ public class Board {
         for (int row = 8; row >= 1; row--) {
             sb.append(row).append(" ");
             for (int column = 1; column <= 8; column++) {
-                field = getField(row,column);
+                field = getField(row, column);
                 piece = field.getPiece();
-                if(piece==null){
+                if (piece == null) {
                     sb.append(field.isDark() ? ". " : "  ");
-                } else if (piece.getColor()==PieceColor.BLACK) {
+                } else if (piece.getColor() == PieceColor.BLACK) {
                     sb.append("B ");
-                }else {
+                } else {
                     sb.append("W ");
                 }
             }
