@@ -2,6 +2,7 @@ package org.example.game;
 
 import org.example.object.*;
 
+//Klasa odpowiadająca za sprawdzanie poprawności ruchu.
 public class MoveValidator {
     public boolean isValidMove(Board board, Move move, PieceColor currentTurn) {
         //Czy podane wartości istnieją
@@ -43,5 +44,10 @@ public class MoveValidator {
             return movingPiece.isOpponent(midPiece);
         }
         return false;
+    }
+
+    //Sprawdza, czy podany ruch jest ruchem zbijającym
+    public boolean isCaptureMove(Move move) {
+        return Math.abs(move.toRow() - move.fromRow()) == 2 && Math.abs(move.toColumn() - move.fromColumn()) == 2;
     }
 }
