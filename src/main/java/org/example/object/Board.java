@@ -7,7 +7,6 @@ public class Board {
     private final List<Field> fields = new ArrayList<>();
 
     public Board() {
-        Field field;
         for (int i = 1; i <= 8; i++) {
             for (int j = 1; j <= 8; j++) {
                 fields.add(new Field(i, j));
@@ -61,7 +60,7 @@ public class Board {
             }
             sb.append(row).append("\n");
         }
-        sb.append("  A B C D E F G H\n");
+        sb.append("  A B C D E F G H");
         return sb.toString();
     }
 }
