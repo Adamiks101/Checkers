@@ -23,7 +23,7 @@ public abstract class Player {
 
     protected abstract Socket connect() throws IOException;
     protected abstract PieceColor assignColor() throws IOException;
-    protected abstract void playMyTurn();
+    protected abstract void playMyTurn() throws IOException;
     protected abstract void waitForOpponentMove() throws IOException;
 
     /**przygotowanie i rozpoczęcie gry */
@@ -79,5 +79,31 @@ public abstract class Player {
             throw new IOException("Przeciwnik się rozłączył");
         }
         return line;
+    }
+    /**
+     * getter koloru gracza
+     * @return kolor gracza
+     */
+    protected PieceColor getColor() {
+        return this.myColor;
+    }
+    /**
+     * getter koloru przeciwnika
+     * @return kolor przeciwnika
+     */
+    protected PieceColor getOpponentColor() {
+        if (this.myColor == PieceColor.BLACK) {
+            return PieceColor.WHITE;
+        } else {
+            return PieceColor.BLACK;
+        }
+    }
+
+    /**
+     * getter gry
+     * @return gra
+     */
+    protected Game getGame() {
+        return this.game;
     }
 }

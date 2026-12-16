@@ -33,11 +33,26 @@ public class ClientPlayer extends Player {
         return PieceColor.valueOf(line.substring(8));
     }
 
-    protected final void playMyTurn() {
-        IO.println("play");
+    protected final void playMyTurn() throws IOException {
+        while (true) {
+            String input = IO.readln("Podaj swój ruch (np. A2-B3): \n").trim();
+            send("MOVE " + input);
+            String reply = receive();
+            if ("OK".equals(reply)) {
+                getGame().makeMove(input, getColor());
+                return;
+            }
+            IO.println("Błędny ruch: " + reply);
+        }
     }
-
-    protected final void waitForOpponentMove() {
-        IO.println("wait");
+    /**
+     * czeka na ruch przeciwnika
+     */
+    protected void waitForOpponentMove() throws IOException {
+        String line = receive();
+        if (!line.startsWith("MOVE ")) {
+            throw new IOException("Nieznana wiadomość: " + line);
+        }
+        getGame().makeMove(line.substring(5), getOpponentColor());
     }
 }

@@ -35,10 +35,31 @@ public class ServerPlayer extends Player {
     }
 
     protected final void playMyTurn() {
-        IO.println("play");
+        while (true) {
+            String input = IO.readln("Podaj swój ruch (np. A2-B3): \n").trim();
+            try {
+                getGame().makeMove(input, getColor());
+                send("MOVE " + input);
+                return;
+            } catch (IllegalArgumentException e) {
+                IO.println("Błędny ruch: " + e.getMessage());
+            }
+        }
     }
 
-    protected final void waitForOpponentMove() {
-        IO.println("wait");
+    protected final void waitForOpponentMove() throws IOException {
+        while (true) {
+            String line = receive();
+            if (!line.startsWith("MOVE ")) {
+                throw new IOException("Nieznana wiadomość: " + line);
+            }
+            try {
+                getGame().makeMove(line.substring(5), getOpponentColor());
+                send("OK");
+                return;
+            } catch (IllegalArgumentException | IllegalStateException e) {
+                send("INVALID " + e.getMessage());
+            }
+        }
     }
 }
