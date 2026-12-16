@@ -2,54 +2,87 @@ package org.example.object;
 
 //Klasa pojedynczego pola na planszy
 public class Field {
+    /**wiersz pola */
     private final int row;
+    /**kolumna pola */
     private final int column;
+    /**pion znajdujący się na tym polu */
     private Piece piece;
 
-    //Konstruktor domyślny
-    public Field(int row, int column, Piece piece) {
-        this.row = row;
-        this.column = column;
-        this.piece = piece;
+    /**
+     * konstruktor dla pola z pionem
+     * @param r wiersz pola
+     * @param col kolumna pola
+     * @param p pion znajdujący się na polu
+     */
+    public Field(final int r, final int col, final Piece p) {
+        this.row = r;
+        this.column = col;
+        this.piece = p;
     }
-    //Konstruktor pustego na start pola
-    public Field(int row, int column) {
-        this(row, column, null);
+    /**
+     * konstruktor dla pola bez piona
+     * @param r wiersz pola
+     * @param col kolumna pola
+     */
+    public Field(final int r, final int col) {
+        this(r, col, null);
     }
 
-    //Zwraca kolumnę
+    /**
+     * getter kolumny
+     * @return kolumna pola
+     */
     public int getColumn() {
         return column;
     }
 
-    //Zwraca rząd
+    /**
+     * getter rzędu
+     * @return rząd pola
+     */
     public int getRow() {
         return row;
     }
 
-    //Zwraca pion, który stoi na tym polu
+    /**
+     * getter piona na tym polu
+     * @return obiekt {@link org.example.object.Piece} na tym polu; null jeśli pole jest puste
+     */
     public Piece getPiece() {
         return piece;
     }
 
-    //Zwraca true, jeśli na tym polu nie stoi żaden pion
+    /**
+     * sprawdza, czy pole jest puste (czy nie stoi na nim żaden pion)
+     * @return czy pole jest puste (true lub false)
+     */
     public boolean isEmpty() {
         return this.piece == null;
     }
 
-    //Ustawia piona na polu
-    public void setPiece(Piece piece) {
-        this.piece = piece;
+    /**
+     * setter piona na tym polu
+     * @param p pion, który ma być ustawiony
+     */
+    public void setPiece(final Piece p) {
+        this.piece = p;
     }
 
-    //Zabiera z pola pion i go zwraca
+    /**
+     * usuwa pion z pola
+     * @return usunięty pion
+     */
     public Piece takePiece() {
         Piece removed = this.piece;
         this.piece = null;
         return removed;
     }
 
-    //Sprawdza, czy pole jest ciemne
+    /**
+     * sprawdza, czy pole jest ciemne
+     * @return czy pole jest ciemne (true lub false)
+     */
     public boolean isDark() {
         return (row + column) % 2 == 0;
     }

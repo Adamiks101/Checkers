@@ -2,26 +2,39 @@ package org.example.object;
 
 //Klasa pionów
 public class Piece {
+    /**kolor piona */
     private final PieceColor color;
     //później: typ(zwykły pion, damka)
 
-    //konstruktor
-    public Piece(PieceColor color) {
-        this.color = color;
+    /**
+     * konstruktor obiektu piona
+     * @param c kolor piona
+     */
+    public Piece(final PieceColor c) {
+        this.color = c;
     }
 
-    //zwraca kolor piona
+    /**
+     * getter koloru piona
+     * @return kolor piona
+     */
     public PieceColor getColor() {
         return color;
     }
 
-    //sprawdza czy podany pion ma inny kolor niż ten
-    public boolean isOpponent(Piece piece) {
-        return piece!=null && this.color!=piece.getColor();
+    /**
+     * sprawdza, czy dany pion należy do przeciwnika
+     * @param piece sprawdzany pion
+     * @return czy pion należy do przeciwnika (true lub false)
+     */
+    public boolean isOpponent(final Piece piece) {
+        return piece != null && this.color != piece.getColor();
     }
 
-    //sprawdza, która strona planszy jest przodem dla tego piona
-    //(czy nr rzędu ma rosnąć czy maleć)
+    /**
+     * sprawdza, która strona planszy jest przodem dla tego piona (czy nr rzędu ma rosnąć czy maleć)
+     * @return kierunek, w którym pion ma się poruszać
+     */
     public int getForwardDirection() {
         if (this.color == PieceColor.WHITE) {
             return 1;

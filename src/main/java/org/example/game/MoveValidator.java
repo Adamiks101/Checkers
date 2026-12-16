@@ -1,10 +1,21 @@
 package org.example.game;
 
-import org.example.object.*;
+import org.example.object.Board;
+import org.example.object.Field;
+import org.example.object.Move;
+import org.example.object.PieceColor;
+import org.example.object.Piece;
 
 //Klasa odpowiadająca za sprawdzanie poprawności ruchu.
 public class MoveValidator {
-    public boolean isValidMove(Board board, Move move, PieceColor currentTurn) {
+    /**
+     * Sprawdza, czy dany ruch jest poprawny
+     * @param board aktualna plansza
+     * @param move ruch, który będzie sprawdzany
+     * @param currentTurn kolor gracza, którego tura aktualnie trwa
+     * @return poprawność ruchu (true albo false)
+     */
+    public boolean isValidMove(final Board board, final Move move, final PieceColor currentTurn) {
         //Czy podane wartości istnieją
         if (board == null || move == null || currentTurn == null) {
             return false;
@@ -46,8 +57,12 @@ public class MoveValidator {
         return false;
     }
 
-    //Sprawdza, czy podany ruch jest ruchem zbijającym
-    public boolean isCaptureMove(Move move) {
+    /**
+     * Sprawdza, czy dany ruch jest ruchem zbijającym
+     * @param move ruch, który jest sprawdzany
+     * @return czy ruch jest zbijający (true lub false)
+     */
+    public boolean isCaptureMove(final Move move) {
         return Math.abs(move.toRow() - move.fromRow()) == 2 && Math.abs(move.toColumn() - move.fromColumn()) == 2;
     }
 }

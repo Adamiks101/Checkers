@@ -4,8 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Board {
+    /**lista pól na planszy */
     private final List<Field> fields = new ArrayList<>();
 
+    /**konstruktor obiektu planszy */
     public Board() {
         for (int i = 1; i <= 8; i++) {
             for (int j = 1; j <= 8; j++) {
@@ -14,7 +16,7 @@ public class Board {
         }
     }
 
-    //reset planszy
+    /**reset planszy */
     public void setBoard() {
         for (Field field : fields) {
             field.takePiece();
@@ -28,8 +30,13 @@ public class Board {
         }
     }
 
-    //zwraca obiekt pola na podstawie rzędu i kolumny
-    public Field getField(int row, int column) {
+    /**
+     * zwraca pole na danej pozycji
+     * @param row wiersz pola
+     * @param column kolumna pola
+     * @return pole na danej pozycji
+     */
+    public Field getField(final int row, final int column) {
         for (Field field : fields) {
             if (field.getRow() == row && field.getColumn() == column) {
                 return field;
@@ -38,7 +45,10 @@ public class Board {
         return null;
     }
 
-    //wyświetlenie graficzne aktualnego stanu planszy (debug)
+    /**
+     * zwraca planszę w formie stringa
+     * @see java.lang.Object#toString()
+     */
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
