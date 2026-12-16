@@ -64,14 +64,14 @@ public class Board {
                 if (piece == null) {
                     sb.append(field.isDark() ? ". " : "  ");
                 } else if (piece.getColor() == PieceColor.BLACK) {
-                    sb.append("B ");
+                    sb.append("C ");
                 } else {
-                    sb.append("W ");
+                    sb.append("B ");
                 }
             }
             sb.append(row).append("\n");
         }
-        sb.append("  A B C D E F G H");
+        sb.append("  A B C D E F G H\n");
         return sb.toString();
     }
 }
