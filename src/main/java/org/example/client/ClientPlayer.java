@@ -5,24 +5,32 @@ import java.net.Socket;
 import org.example.object.PieceColor;
 
 public class ClientPlayer extends Player {
-    /**socket */
-    private final Socket socket;
+    /**socket do połączenia */
+    private final Socket connectedSocket;
 
     /**
-     * constructor of the client player
-     * @param s socket gotten in {@link org.example.Main}
+     * konstruktor gracza klienckiego
+     * @param s socket uzyskany w {@link org.example.Main}
      */
     public ClientPlayer(final Socket s) {
-        this.socket = s;
+        this.connectedSocket = s;
     }
 
-    protected final Socket connect() throws IOException {
-        IO.println("connect here");
-        return this.socket;
+    /**
+     * połączenie
+     * @see org.example.client.Player#connect()
+     * @return socket połączenia
+     */
+    protected Socket connect() {
+        return connectedSocket;
     }
 
-    protected final PieceColor assignColor() {
-        return PieceColor.BLACK;  //temporary
+    protected final PieceColor assignColor() throws IOException {
+        String line = receive();
+        if (!line.startsWith("YOU_ARE ")) {
+            throw new IOException("Nieznana wiadomość: " + line);
+        }
+        return PieceColor.valueOf(line.substring(8));
     }
 
     protected final void playMyTurn() {
