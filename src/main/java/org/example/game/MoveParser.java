@@ -6,7 +6,7 @@ import java.util.Locale;
 
 //Tłumacz tekstu użytkownika (np. a1-b2) na obiekt Move
 public class MoveParser {
-    /** pattern według którego ruch musi być zapisany, aby być poprawnym*/
+    /** Pattern, według którego ruch musi być zapisany, aby być poprawnym*/
     private static final String PATTERN = "^[A-Ha-h][1-8]-[A-Ha-h][1-8]$";
 
     /**

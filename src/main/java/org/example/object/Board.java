@@ -4,19 +4,20 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Board {
-    /**lista pól na planszy */
+    /**Lista pól na planszy */
     private final List<Field> fields = new ArrayList<>();
 
-    /**konstruktor obiektu planszy */
+    /**Konstruktor obiektu planszy */
     public Board() {
         for (int i = 1; i <= 8; i++) {
             for (int j = 1; j <= 8; j++) {
                 fields.add(new Field(i, j));
             }
         }
+        setBoard();
     }
 
-    /**reset planszy */
+    /**Reset planszy */
     public void setBoard() {
         for (Field field : fields) {
             field.takePiece();
@@ -31,7 +32,7 @@ public class Board {
     }
 
     /**
-     * zwraca pole na danej pozycji
+     * Zwraca pole na danej pozycji
      * @param row wiersz pola
      * @param column kolumna pola
      * @return pole na danej pozycji
@@ -46,7 +47,7 @@ public class Board {
     }
 
     /**
-     * zwraca planszę w formie stringa
+     * Zwraca planszę w formie stringa
      * @see java.lang.Object#toString()
      */
     @Override
