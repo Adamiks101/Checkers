@@ -6,13 +6,13 @@ import java.util.Locale;
 
 //Tłumacz tekstu użytkownika (np. a1-b2) na obiekt Move
 public class MoveParser {
-    /** patter that moves have to follow to be valid*/
+    /** pattern według którego ruch musi być zapisany, aby być poprawnym*/
     private static final String PATTERN = "^[A-Ha-h][1-8]-[A-Ha-h][1-8]$";
 
     /**
-     * Parses a given string into a {@link org.example.object.Move} object
-     * @param input string to be parsed into a {@link org.example.object.Move} object
-     * @return a valid {@link org.example.object.Move} object
+     * Parsuje danego stringa na obiekt {@link org.example.object.Move}
+     * @param input string do sparsowania
+     * @return poprawny obiekt {@link org.example.object.Move}
      */
     public Move parse(final String input) {
         if (input == null) {
